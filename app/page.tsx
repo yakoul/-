@@ -620,7 +620,11 @@ const pageScript = `
     return Math.max(1, Math.round(seconds / 60)) + " 分钟";
   }
 
-  window.addEventListener("DOMContentLoaded", function () {
+  var didInit = false;
+
+  function initPage() {
+    if (didInit) return;
+    didInit = true;
     setText("[data-client-status]", "前端已激活");
     var client = qs("[data-client-status]");
     if (client) {
@@ -651,6 +655,12 @@ const pageScript = `
       });
     });
     restoreState();
-  });
+  }
+
+  if (document.readyState === "interactive" || document.readyState === "complete") {
+    initPage();
+  } else {
+    window.addEventListener("DOMContentLoaded", initPage);
+  }
 })();
 `;
