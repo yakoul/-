@@ -1,0 +1,605 @@
+:root {
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #e5e5ea;
+  --bg: #f7f7f5;
+  --panel: rgba(255, 255, 255, .92);
+  --sage: #839b8a;
+  --blue: #8799ad;
+  --clay: #b98f83;
+  --sand: #d8c9ad;
+  --mist: #edf0f2;
+  --danger: #b42318;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.12;
+  font-weight: 760;
+}
+
+h2 {
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+h3 {
+  font-size: 14px;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+a {
+  color: #506d91;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 24px;
+  background: rgba(255, 255, 255, .82);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  font-size: 16px;
+  font-weight: 760;
+  white-space: nowrap;
+}
+
+.statusStrip,
+.heroActions,
+.sectionTitle,
+.presetRow,
+.dayTabs,
+.taskActions,
+.stopActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip,
+.metric,
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: var(--muted);
+  background: var(--mist);
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.okChip {
+  color: #245c3b;
+  background: #dfece3;
+}
+
+.badChip {
+  color: #8a3f35;
+  background: #f0dfdc;
+}
+
+.metric {
+  gap: 5px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.metric strong {
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: end;
+  padding: 24px;
+  border-bottom: 1px solid var(--line);
+  background:
+    linear-gradient(135deg, rgba(131, 155, 138, .12), transparent 36%),
+    linear-gradient(45deg, rgba(135, 153, 173, .12), transparent 42%),
+    rgba(255, 255, 255, .86);
+}
+
+.hero p {
+  margin-top: 8px;
+}
+
+.tripForm {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) 150px 150px minmax(180px, 1.2fr) minmax(180px, 1.2fr) auto;
+  gap: 10px;
+  align-items: end;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.tripForm label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tripForm input {
+  min-width: 0;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 11px;
+  color: var(--ink);
+  background: #f5f5f7;
+}
+
+.tripForm input:focus {
+  outline: 2px solid rgba(80, 109, 145, .22);
+  border-color: #9baec1;
+}
+
+.tripForm > button {
+  height: 40px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 18px;
+  color: #fff;
+  background: var(--ink);
+  white-space: nowrap;
+}
+
+.presetRow {
+  grid-column: 1 / -1;
+}
+
+.presetRow button,
+.heroActions button,
+.sectionTitle button,
+.dayTabs button,
+.stopActions button,
+.taskActions button,
+.taskActions a,
+.placeResult button {
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 11px;
+  color: var(--ink);
+  background: #fff;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.presetRow .activePreset,
+.dayTabs .activeDayTab {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.formError {
+  margin: 8px 24px 0;
+  color: var(--danger);
+  font-size: 13px;
+}
+
+.fallbackResult {
+  display: none;
+  margin: 12px 24px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.activeFallback {
+  display: grid;
+  gap: 10px;
+}
+
+.fallbackGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.fallbackGrid article {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f7f7f5;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(480px, 1fr) minmax(360px, 430px);
+  min-height: calc(100vh - 230px);
+}
+
+.mapColumn {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: minmax(440px, 1fr) auto;
+}
+
+.map {
+  position: relative;
+  overflow: hidden;
+  min-height: 440px;
+  background:
+    radial-gradient(circle at 20% 24%, rgba(185, 143, 131, .28) 0 12%, transparent 13%),
+    radial-gradient(circle at 78% 62%, rgba(131, 155, 138, .22) 0 16%, transparent 17%),
+    linear-gradient(90deg, rgba(29, 29, 31, .045) 1px, transparent 1px),
+    linear-gradient(rgba(29, 29, 31, .045) 1px, transparent 1px),
+    #f5f6f3;
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+}
+
+.staticMap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.mapEmpty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.mapEmpty strong {
+  color: var(--ink);
+}
+
+.staticMapReady .river,
+.staticMapReady .route,
+.staticMapReady > .pin {
+  display: none;
+}
+
+.river {
+  position: absolute;
+  inset: auto -10% 18% -10%;
+  height: 140px;
+  transform: rotate(-8deg);
+  background: rgba(135, 153, 173, .28);
+  z-index: 1;
+}
+
+.route {
+  position: absolute;
+  inset: 18%;
+  border: 3px solid var(--sage);
+  border-left-color: transparent;
+  border-bottom-color: transparent;
+  border-radius: 42%;
+  transform: rotate(-14deg);
+  z-index: 1;
+}
+
+.pin {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--clay);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .16);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.pin:nth-of-type(2) {
+  background: var(--blue);
+}
+
+.pin:nth-of-type(3) {
+  background: var(--sage);
+}
+
+.mapPanel {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .9);
+  backdrop-filter: blur(14px);
+  z-index: 3;
+}
+
+.mapPanel strong,
+.routeSummary strong {
+  font-size: 13px;
+}
+
+.mapPanel span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.mapPanel a {
+  margin-left: auto;
+  font-size: 13px;
+}
+
+.dayBoard {
+  padding: 16px 18px;
+  border-top: 1px solid var(--line);
+  background: rgba(255, 255, 255, .92);
+}
+
+.dayTabs {
+  margin-bottom: 14px;
+  overflow-x: auto;
+}
+
+.dayTabs button {
+  display: inline-grid;
+  gap: 1px;
+  text-align: left;
+}
+
+.dayTabs button span {
+  font-size: 11px;
+  opacity: .72;
+}
+
+.stopList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.stop {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.stop time {
+  color: var(--sage);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.stop p {
+  margin-top: 3px;
+}
+
+.stopActions {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+}
+
+.stopActions span,
+.bookingTask span {
+  color: #9a765a;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.side {
+  min-width: 0;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  overflow-y: auto;
+}
+
+.side section {
+  padding: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sectionTitle {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.sectionTitle h2 {
+  margin-bottom: 0;
+}
+
+.recommendList {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.placeResult {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: start;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.sourceLinks {
+  margin-top: 4px;
+}
+
+.weather {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.weather span,
+.dailyWeather span {
+  padding: 9px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+  font-size: 12px;
+}
+
+.dailyWeather {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.advice,
+.bookingTask,
+.emptyState {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.advice ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.bookingTask {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: start;
+  border-left: 4px solid var(--sand);
+}
+
+.bookingTask + .bookingTask {
+  margin-top: 10px;
+}
+
+.bookingTask .taskActions {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+}
+
+.emptyState {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 980px) {
+  .topbar,
+  .hero {
+    align-items: flex-start;
+    flex-direction: column;
+    display: flex;
+  }
+
+  .tripForm {
+    grid-template-columns: 1fr 1fr;
+    padding: 12px;
+  }
+
+  .tripForm label:first-child,
+  .tripForm label:nth-child(4),
+  .tripForm label:nth-child(5),
+  .tripForm > button,
+  .presetRow {
+    grid-column: 1 / -1;
+  }
+
+  .workspace {
+    display: block;
+  }
+
+  .map,
+  .mapColumn {
+    min-height: 58vh;
+  }
+
+  .stopList {
+    grid-template-columns: 1fr;
+  }
+
+  .side {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}

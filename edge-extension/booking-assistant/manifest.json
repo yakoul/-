@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "旅行预约助手",
+  "version": "0.1.0",
+  "description": "打开官方预约入口，辅助填写非敏感字段，遇到登录、验证码、实名、支付或风控时暂停。",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": [
+    "http://127.0.0.1:3000/*",
+    "http://localhost:3000/*",
+    "https://www.dpm.org.cn/*",
+    "https://yuyue.tamgw.beijing.gov.cn/*",
+    "https://www.badaling.cn/*",
+    "https://www.chnmuseum.cn/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "旅行预约助手"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.dpm.org.cn/*",
+        "https://yuyue.tamgw.beijing.gov.cn/*",
+        "https://www.badaling.cn/*",
+        "https://www.chnmuseum.cn/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

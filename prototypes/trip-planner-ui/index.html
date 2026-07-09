@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trip Planner UI Prototype</title>
+  <!-- PROTOTYPE: Three map-command-center variants, switchable via ?variant=A/B/C. -->
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d1d1f;
+      --muted: #6e6e73;
+      --line: #e5e5ea;
+      --bg: #fbfbfd;
+      --panel: #ffffff;
+      --green: #7f9f90;
+      --blue: #8fa4b8;
+      --amber: #c7aa86;
+      --red: #bd8b82;
+      --sage: #dfe7df;
+      --clay: #eadbd3;
+      --mist: #e5ebef;
+      --sand: #eee6d8;
+      font-family: Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--bg); }
+    button, input { font: inherit; }
+    .app { min-height: 100vh; }
+    .topbar {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 24px;
+      background: rgba(255,255,255,.86);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-weight: 760; letter-spacing: 0; }
+    .search {
+      min-width: 220px;
+      flex: 1;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0 12px;
+      color: var(--ink);
+      background: #f5f5f7;
+    }
+    .chip, .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 3px 8px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: var(--muted);
+      background: var(--mist);
+      white-space: nowrap;
+      font-size: 12px;
+    }
+    .layout-a {
+      height: calc(100vh - 56px);
+      display: grid;
+      grid-template-columns: 360px minmax(360px, 1fr) 340px;
+      overflow: hidden;
+    }
+    .layout-b {
+      height: calc(100vh - 56px);
+      display: grid;
+      grid-template-rows: 96px 1fr 180px;
+      overflow: hidden;
+    }
+    .layout-c {
+      min-height: calc(100vh - 56px);
+      display: grid;
+      grid-template-columns: minmax(360px, 1fr) 420px;
+    }
+    .panel {
+      background: rgba(255,255,255,.92);
+      border-right: 1px solid var(--line);
+      overflow: auto;
+    }
+    .panel.right { border-right: 0; border-left: 1px solid var(--line); }
+    .section { padding: 18px; border-bottom: 1px solid var(--line); }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 24px; font-weight: 760; letter-spacing: 0; }
+    h2 { font-size: 15px; margin-bottom: 12px; font-weight: 700; }
+    h3 { font-size: 14px; font-weight: 700; }
+    p { color: var(--muted); line-height: 1.5; font-size: 13px; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .between { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .day { padding: 14px 0; border-top: 1px solid var(--line); }
+    .day:first-child { border-top: 0; }
+    .stop {
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      gap: 10px;
+      align-items: start;
+      padding: 10px 0;
+    }
+    .time { color: var(--green); font-weight: 800; font-size: 13px; }
+    .status { color: var(--amber); font-size: 12px; white-space: nowrap; }
+    .map {
+      position: relative;
+      min-height: 320px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 22%, var(--clay) 0 11%, transparent 12%),
+        radial-gradient(circle at 78% 28%, var(--sage) 0 13%, transparent 14%),
+        radial-gradient(circle at 64% 78%, var(--sand) 0 16%, transparent 17%),
+        linear-gradient(90deg, rgba(29,29,31,.045) 1px, transparent 1px),
+        linear-gradient(rgba(29,29,31,.045) 1px, transparent 1px),
+        #f4f6f5;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+    }
+    .river {
+      position: absolute;
+      inset: auto -10% 18% -10%;
+      height: 140px;
+      transform: rotate(-8deg);
+      background: rgba(143,164,184,.28);
+    }
+    .route {
+      position: absolute;
+      inset: 16%;
+      border: 3px solid var(--green);
+      border-left-color: transparent;
+      border-bottom-color: transparent;
+      border-radius: 42%;
+      transform: rotate(-14deg);
+    }
+    .pin {
+      position: absolute;
+      width: 32px;
+      height: 32px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      background: var(--red);
+      box-shadow: 0 10px 24px rgba(0,0,0,.18);
+    }
+    .pin::after {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    .pin span {
+      position: absolute;
+      transform: rotate(45deg);
+      inset: 4px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      z-index: 1;
+    }
+    .p1 { left: 34%; top: 30%; }
+    .p2 { left: 52%; top: 42%; background: var(--blue); }
+    .p3 { left: 64%; top: 58%; background: var(--green); }
+    .weather-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+    .hour {
+      padding: 10px 8px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      text-align: center;
+      font-size: 12px;
+    }
+    .source {
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+    .source:first-child { border-top: 0; }
+    .source a { color: var(--blue); text-decoration: none; font-size: 13px; }
+    .b-hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.9);
+    }
+    .b-main {
+      display: grid;
+      grid-template-columns: minmax(420px, 1fr) 420px;
+      min-height: 0;
+    }
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(210px, 1fr));
+      gap: 12px;
+      padding: 14px;
+      overflow-x: auto;
+      background: rgba(255,255,255,.9);
+      border-top: 1px solid var(--line);
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      padding: 14px;
+    }
+    .map-overlay {
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      width: min(360px, calc(100% - 36px));
+      background: rgba(255,255,255,.94);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 18px 42px rgba(29,29,31,.10);
+    }
+    .c-map { min-height: calc(100vh - 56px); }
+    .c-plan {
+      background: rgba(255,255,255,.92);
+      border-left: 1px solid var(--line);
+      overflow: auto;
+    }
+    .booking {
+      border-left: 4px solid var(--amber);
+      background: var(--sand);
+      padding: 12px;
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+    .switcher {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px;
+      border-radius: 999px;
+      background: rgba(29,29,31,.92);
+      color: #fff;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 16px 40px rgba(0,0,0,.18);
+    }
+    .switcher button {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.14);
+      color: #fff;
+      cursor: pointer;
+    }
+    .switcher strong { min-width: 160px; text-align: center; font-size: 13px; }
+    @media (max-width: 900px) {
+      .topbar { height: auto; padding: 12px; flex-wrap: wrap; }
+      .search { flex-basis: 100%; }
+      .layout-a, .layout-b, .layout-c, .b-main {
+        height: auto;
+        min-height: calc(100vh - 92px);
+        display: block;
+      }
+      .panel, .panel.right, .c-plan { border: 0; border-bottom: 1px solid var(--line); }
+      .map, .c-map { min-height: 58vh; }
+      .weather-strip { grid-template-columns: repeat(3, 1fr); }
+      .timeline { grid-template-columns: repeat(4, 240px); padding-bottom: 80px; }
+      .switcher { bottom: 10px; width: calc(100% - 24px); justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app" id="app"></main>
+  <nav class="switcher" aria-label="Prototype variants">
+    <button id="prev" aria-label="上一个方案">‹</button>
+    <strong id="label"></strong>
+    <button id="next" aria-label="下一个方案">›</button>
+  </nav>
+  <script>
+    const variants = [
+      ["A", "三栏中控"],
+      ["B", "地图优先"],
+      ["C", "任务驾驶舱"]
+    ];
+    const data = {
+      days: [
+        ["Day 1", "天安门 - 故宫 - 景山", "晴转多云，户外优先"],
+        ["Day 2", "八达岭长城 - 奥森", "午后有雨，长城提前"],
+        ["Day 3", "国博 - 前门 - 大栅栏", "室内和步行街混排"]
+      ],
+      stops: [
+        ["08:30", "天安门广场", "预约待确认"],
+        ["10:00", "故宫博物院", "官方入口"],
+        ["15:30", "景山公园", "日落窗口"]
+      ]
+    };
+
+    function topbar() {
+      return `
+        <header class="topbar">
+          <div class="brand">智能旅行中控</div>
+          <input class="search" value="北京 · 2026/08/12 - 08/14 · 亲子 · 少走路" aria-label="行程条件">
+          <span class="chip">DeepSeek 建议</span>
+          <span class="chip">天气已同步</span>
+        </header>`;
+    }
+
+    function mapHtml(extra = "") {
+      return `
+        <section class="map ${extra}">
+          <div class="river"></div><div class="route"></div>
+          <div class="pin p1"><span>1</span></div>
+          <div class="pin p2"><span>2</span></div>
+          <div class="pin p3"><span>3</span></div>
+        </section>`;
+    }
+
+    function stopsHtml() {
+      return data.stops.map(([time, name, status]) => `
+        <div class="stop">
+          <div class="time">${time}</div>
+          <div><h3>${name}</h3><p>预计停留 90-150 分钟 · 来源：官方 / 高德 / 点评跳转</p></div>
+          <div class="status">${status}</div>
+        </div>`).join("");
+    }
+
+    function weatherHtml() {
+      return `
+        <div class="weather-strip">
+          ${["08:00 晴 27°", "10:00 晴 30°", "12:00 热 33°", "14:00 云 31°", "16:00 雨 26°", "18:00 阴 25°"]
+            .map(x => `<div class="hour">${x}</div>`).join("")}
+        </div>`;
+    }
+
+    function sourcesHtml() {
+      return `
+        <div class="source"><h3>故宫博物院</h3><a href="#">官方预约入口</a> · <a href="#">高德 POI</a> · <a href="#">小红书搜索</a></div>
+        <div class="source"><h3>八达岭长城</h3><a href="#">官方票务</a> · <a href="#">高德路线</a> · <a href="#">大众点评搜索</a></div>
+        <div class="source"><h3>国家博物馆</h3><a href="#">预约入口</a> · <a href="#">抖音搜索</a></div>`;
+    }
+
+    function variantA() {
+      return `${topbar()}
+        <div class="layout-a">
+          <aside class="panel">
+            <section class="section"><h1>北京 3 日全局行程</h1><p>左侧像调度台，按天看完整路线和预约风险。</p></section>
+            <section class="section">${data.days.map(d => `<div class="day"><div class="between"><h2>${d[0]}</h2><span class="tag">${d[2]}</span></div><p>${d[1]}</p></div>`).join("")}</section>
+          </aside>
+          ${mapHtml()}
+          <aside class="panel right">
+            <section class="section"><h2>今日时间轴</h2>${stopsHtml()}</section>
+            <section class="section"><h2>逐小时天气</h2>${weatherHtml()}</section>
+            <section class="section"><h2>来源</h2>${sourcesHtml()}</section>
+          </aside>
+        </div>`;
+    }
+
+    function variantB() {
+      return `${topbar()}
+        <div class="layout-b">
+          <section class="b-hero">
+            <div><h1>地图先行，路线覆盖全屏</h1><p>适合用户先判断区域、距离和天气影响，再展开每天细节。</p></div>
+            <div class="row"><span class="chip">雨天自动重排</span><span class="chip">预约提醒 2 项</span></div>
+          </section>
+          <div class="b-main">
+            ${mapHtml()}
+            <aside class="panel right">
+              <section class="section"><h2>当前选中：Day 1</h2>${stopsHtml()}</section>
+              <section class="section"><h2>景点来源</h2>${sourcesHtml()}</section>
+            </aside>
+          </div>
+          <section class="timeline">
+            ${data.days.map(d => `<article class="card"><h2>${d[0]}</h2><p>${d[1]}</p><div class="row"><span class="tag">${d[2]}</span></div></article>`).join("")}
+            <article class="card"><h2>备用池</h2><p>国博、首博、商场室内点位，用于雨天替换。</p></article>
+          </section>
+        </div>`;
+    }
+
+    function variantC() {
+      return `${topbar()}
+        <div class="layout-c">
+          ${mapHtml("c-map")}
+          <aside class="c-plan">
+            <section class="section"><h1>今天该做什么</h1><p>把行程、天气、预约和模型建议压成一个操作清单。</p></section>
+            <section class="section"><h2>行动队列</h2>${stopsHtml()}<div class="booking"><h3>预约卡点</h3><p>故宫放票前 20 分钟提醒；进入官方页面后扩展只辅助填写，验证码和支付交给用户。</p></div></section>
+            <section class="section"><h2>DeepSeek 解释</h2><p>上午安排户外广场和故宫，避开下午降雨；八达岭改到第二天早出发，减少市区拥堵。</p></section>
+            <section class="section"><h2>来源核验</h2>${sourcesHtml()}</section>
+          </aside>
+        </div>`;
+    }
+
+    function currentIndex() {
+      const key = new URLSearchParams(location.search).get("variant") || "A";
+      return Math.max(0, variants.findIndex(v => v[0] === key));
+    }
+
+    function setVariant(index) {
+      const [key] = variants[(index + variants.length) % variants.length];
+      const url = new URL(location.href);
+      url.searchParams.set("variant", key);
+      history.replaceState(null, "", url);
+      render();
+    }
+
+    function render() {
+      const index = currentIndex();
+      const key = variants[index][0];
+      document.getElementById("app").innerHTML = key === "B" ? variantB() : key === "C" ? variantC() : variantA();
+      document.getElementById("label").textContent = `${key} · ${variants[index][1]}`;
+    }
+
+    document.getElementById("prev").addEventListener("click", () => setVariant(currentIndex() - 1));
+    document.getElementById("next").addEventListener("click", () => setVariant(currentIndex() + 1));
+    addEventListener("keydown", event => {
+      if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+      if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName) || document.activeElement.isContentEditable) return;
+      setVariant(currentIndex() + (event.key === "ArrowRight" ? 1 : -1));
+    });
+    render();
+  </script>
+</body>
+</html>

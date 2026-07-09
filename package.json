@@ -1,0 +1,32 @@
+{
+  "name": "travel-planner",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test:booking": "node --test test/booking.test.mjs",
+    "test:llm": "node --test test/llm-advisor.test.mjs",
+    "test:planner": "node --test test/planner.test.mjs",
+    "test:plan-api": "node --test test/plan-sources.test.mjs",
+    "test:persistence": "node --test test/page-persistence.test.mjs",
+    "test:places": "node --test test/amap-places.test.mjs",
+    "test:routes": "node --test test/amap-routes.test.mjs",
+    "test:qweather": "node --test test/qweather.test.mjs",
+    "test:trip-input": "node --test test/trip-input.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "typescript": "latest"
+  }
+}

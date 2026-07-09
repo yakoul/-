@@ -1,0 +1,10 @@
+{
+  "name": "智能旅行行程规划",
+  "short_name": "旅行规划",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbfbfd",
+  "theme_color": "#fbfbfd",
+  "lang": "zh-CN",
+  "icons": []
+}
